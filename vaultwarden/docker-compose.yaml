@@ -1,0 +1,14 @@
+services:
+  # 服务名称
+  bitwarden:
+    image: vaultwarden/server
+    container_name: bitwarden
+    restart: always
+    volumes:
+      - ./data:/data
+    # bitwarden配置
+    env_file:
+      - .env
+    ports:
+      - 9006:80
+      - 9007:3012

@@ -1,0 +1,6 @@
+freshrss/data/*
+freshrss/extensions/*
+vaultwarden/data/*
+vaultwarden/.env
+rsshub/.env
+

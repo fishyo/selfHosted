@@ -1,6 +1,10 @@
 freshrss/data/*
-freshrss/extensions/*
 vaultwarden/data/*
 vaultwarden/.env
+freshrss/.env
 rsshub/.env
+
+# 备份文件
+*.bak
+*.bak.php
 

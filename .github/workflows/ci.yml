@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+    branches: [master, main]
+
+jobs:
+  validate-compose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check for hardcoded weak passwords in compose files
+        run: |
+          if grep -rnE 'MYSQL_(ROOT_)?PASSWORD=example' freshrss rsshub vaultwarden; then
+            echo "Hardcoded weak password detected!"
+            exit 1
+          fi
+
+      - name: Validate Docker Compose configurations
+        run: |
+          docker compose -f freshrss/docker-compose.yaml config -q
+          docker compose -f rsshub/docker-compose.yaml config -q
+          cp vaultwarden/.env.example vaultwarden/.env
+          docker compose -f vaultwarden/docker-compose.yaml config -q
+          rm -f vaultwarden/.env
+          MYSQL_ROOT_PASSWORD=ci-dummy-root MYSQL_PASSWORD=ci-dummy-pass \
+            docker compose -f freshrss/extensions/xExtension-Readable-master/compose.yml config -q

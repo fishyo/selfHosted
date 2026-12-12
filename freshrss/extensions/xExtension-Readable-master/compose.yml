@@ -1,21 +1,17 @@
-version: '3'
-
 services:
-  
-  mariadb:    
-    image: mariadb 
+  mariadb:
+    image: mariadb:${MARIADB_TAG:-11.4}
     restart: always
     volumes:
       - /data/freshrss/maria:/var/lib/mysql
     environment:
-      - "MYSQL_ROOT_PASSWORD=example"
-      - "MYSQL_USER=fresh"
-      - "MYSQL_PASSWORD=example"
-      - "MYSQL_DATABASE=freshrss"
+      - "MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}"
+      - "MYSQL_USER=${MYSQL_USER:-fresh}"
+      - "MYSQL_PASSWORD=${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in .env}"
+      - "MYSQL_DATABASE=${MYSQL_DATABASE:-freshrss}"
 
-      
   freshrss:
-    image: freshrss/freshrss:edge
+    image: freshrss/freshrss:${FRESHRSS_TAG:-1.24.3}
     restart: unless-stopped
     ports:
       - 127.0.0.1:8083:80
@@ -25,27 +21,25 @@ services:
       - '/data/freshrss/config:/var/www/FreshRSS/data'
       - '/data/freshrss/extensions:/var/www/FreshRSS/extensions'
     environment:
-      - CRON_MIN=*/20
+      - CRON_MIN=${CRON_MIN:-*/20}
     links:
       - read:read
 
   read:
-    image: phpdockerio/readability-js-server
+    image: phpdockerio/readability-js-server:${READABILITY_TAG:-latest}
     restart: always
 
   merc:
-    image: wangqiru/mercury-parser-api
+    image: wangqiru/mercury-parser-api:${MERCURY_TAG:-latest}
     restart: always
 
   fivefilters:
-    image: "heussd/fivefilters-full-text-rss:latest"
+    image: heussd/fivefilters-full-text-rss:${FIVEFILTERS_TAG:-latest}
     environment:
-      # Leave empty to disable admin section
-      - FTR_ADMIN_PASSWORD=
-    # When mounting rss-cache make sure to make it writable 
+      # Leave unset or empty to disable admin section; set a strong value in .env to enable it
+      - FTR_ADMIN_PASSWORD=${FTR_ADMIN_PASSWORD:-}
+    # When mounting rss-cache make sure to make it writable
     # volumes:
-    #  - "./rss-cache:/var/www/html/cache/rss
-    
-    # I'd recommend, making this accessible for regular use
+    #   - "./rss-cache:/var/www/html/cache/rss"
     ports:
       - "127.0.0.1:8006:80"

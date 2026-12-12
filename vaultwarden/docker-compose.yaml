@@ -1,7 +1,7 @@
 services:
   # 服务名称
   bitwarden:
-    image: vaultwarden/server
+    image: vaultwarden/server:${VAULTWARDEN_TAG:-1.32.7}
     container_name: bitwarden
     restart: always
     volumes:

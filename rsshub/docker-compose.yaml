@@ -1,6 +1,6 @@
 services:
   rsshub:
-    image: diygod/rsshub:chromium-bundled
+    image: diygod/rsshub:${RSSHUB_TAG:-chromium-bundled}
     container_name: rsshub
     labels:
       - "com.centurylinklabs.watchtower.enable=false"
@@ -26,7 +26,7 @@ services:
           memory: 256M
 
   redis:
-    image: redis:alpine
+    image: redis:${REDIS_TAG:-7-alpine}
     restart: always
     volumes:
       - redis-data:/data

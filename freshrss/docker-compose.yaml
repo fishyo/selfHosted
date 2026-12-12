@@ -1,6 +1,6 @@
 services:
   freshrss-app:
-    image: freshrss/freshrss:latest
+    image: freshrss/freshrss:${FRESHRSS_TAG:-1.24.3}
     container_name: freshrss-app
     hostname: freshrss-app
     restart: unless-stopped
@@ -24,7 +24,7 @@ services:
       retries: 3
 
   merc:
-    image: wangqiru/mercury-parser-api
+    image: wangqiru/mercury-parser-api:${MERCURY_TAG:-latest}
     container_name: frss-merc-1
     restart: always
     environment:
